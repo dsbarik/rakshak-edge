@@ -1,0 +1,15 @@
+<section class="w-full mb-6 sm:mb-8" aria-label="Quick scenario presets">
+  <div class="flex flex-wrap gap-2 sm:gap-3 justify-center" role="group" aria-label="Disaster scenario presets">
+    {% for label, msg in [
+      ("Storm", "Need food and water, stranded after the storm"),
+      ("Earthquake", "People are trapped under collapsed buildings after the earthquake"),
+      ("Offer", "We have two trucks available to transport supplies"),
+      ("Hinglish", "Bandh toot gaya. Saara gaon doob gaya. Do din se kuch nahi khaya hai. Bache ro rahe hain."),
+    ] %}
+    <form method="GET" action="/" class="inline" aria-label="{{ label }} scenario">
+      <input type="hidden" name="message" value="{{ msg }}">
+      <button type="submit" class="preset-btn px-3 sm:px-4 py-1.5 sm:py-2 text-sm font-medium bg-rakshak-surface border border-rakshak-border text-rakshak-text-dim rounded-sm hover:border-rakshak-accent/50 hover:text-rakshak-text hover:bg-rakshak-bg-elevated transition-all duration-200 focus-visible-ring">{{ label }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</section>

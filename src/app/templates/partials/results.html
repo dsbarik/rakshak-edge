@@ -1,0 +1,100 @@
+{% macro severity_badge(severity) %}
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-semibold rounded-sm
+  {% if severity >= 4 %}bg-rakshak-critical-bg/40 text-rakshak-critical border border-rakshak-critical/30
+  {% elif severity == 3 %}bg-rakshak-high-bg/40 text-rakshak-high border border-rakshak-high/30
+  {% elif severity == 2 %}bg-rakshak-high-bg/20 text-rakshak-high/70 border border-rakshak-high/20
+  {% else %}bg-rakshak-surface text-rakshak-muted border border-rakshak-border{% endif %}">
+  {{ severity }}/4
+</span>
+{% endmacro %}
+
+{% macro item_card(item, icon_path, icon_bg_classes, icon_color_class) %}
+<article class="flex items-center justify-between px-4 py-3 rounded-md bg-rakshak-bg/50 border border-rakshak-border/50">
+  <div class="flex items-center gap-3 min-w-0">
+    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg {{ icon_bg_classes }} flex items-center justify-center flex-shrink-0" aria-hidden="true">
+      <svg class="w-5 h-5 {{ icon_color_class }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="{{ icon_path }}"/></svg>
+    </div>
+    <span class="text-sm font-medium text-rakshak-text truncate">{{ item.type | replace("_", " ") }}</span>
+  </div>
+  {{ severity_badge(item.severity) }}
+</article>
+{% endmacro %}
+
+{% if result %}
+<section class="w-full mt-6" aria-labelledby="result-heading">
+  <div class="bg-rakshak-bg-elevated border border-rakshak-border rounded-md overflow-hidden">
+
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 py-4 border-b border-rakshak-border">
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-semibold tracking-wider rounded-sm bg-rakshak-accent/15 text-rakshak-accent border border-rakshak-accent/30">
+        <span class="w-1.5 h-1.5 rounded-full bg-rakshak-accent" aria-hidden="true"></span>
+        {{ result.intent }}
+      </span>
+
+      <div class="flex items-center gap-3">
+        {% if result.confidence is defined %}
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-rakshak-text-dim bg-rakshak-bg rounded-sm border border-rakshak-border">
+          <span>Confidence</span>
+          <span class="text-rakshak-accent font-semibold">{{ "%.0f"|format(result.confidence * 100) }}%</span>
+        </div>
+        {% endif %}
+
+        <span class="triage-tag inline-flex items-center gap-2 py-1.5 text-xs font-bold font-mono tracking-wider uppercase
+          {% if result.priority_level == 'CRITICAL' %}bg-rakshak-critical-bg/60 text-rakshak-critical border border-rakshak-critical/50
+          {% elif result.priority_level == 'HIGH' %}bg-rakshak-high-bg/60 text-rakshak-high border border-rakshak-high/50
+          {% else %}bg-rakshak-normal-bg/60 text-rakshak-normal border border-rakshak-normal/50{% endif %}">
+          {% if result.priority_level == 'CRITICAL' %}
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+          {% elif result.priority_level == 'HIGH' %}
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd"/></svg>
+          {% else %}
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+          {% endif %}
+          {{ result.priority_level }}
+        </span>
+      </div>
+    </div>
+
+    <div class="p-5 sm:p-6 space-y-6">
+
+      {% if result.hazards %}
+      <div>
+        <h3 id="hazards-heading" class="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-rakshak-muted mb-4">
+          <span class="w-2 h-2 rounded-full bg-rakshak-critical" aria-hidden="true"></span>
+          Hazards
+          <span class="px-2 py-0.5 text-[10px] font-mono bg-rakshak-bg border border-rakshak-border rounded">{{ result.hazards|length }}</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {% for h in result.hazards %}
+          {{ item_card(h, "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z", "bg-rakshak-critical-bg/30 border border-rakshak-critical/20", "text-rakshak-critical") }}
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if result.resources %}
+      <div>
+        <h3 id="resources-heading" class="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-rakshak-muted mb-4">
+          <span class="w-2 h-2 rounded-full bg-rakshak-accent" aria-hidden="true"></span>
+          Resources
+          <span class="px-2 py-0.5 text-[10px] font-mono bg-rakshak-bg border border-rakshak-border rounded">{{ result.resources|length }}</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {% for r in result.resources %}
+          {{ item_card(r, "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4", "bg-rakshak-accent/15 border border-rakshak-accent/20", "text-rakshak-accent") }}
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if not result.hazards and not result.resources %}
+      <div class="text-center py-8">
+        <svg class="mx-auto w-12 h-12 text-rakshak-muted/50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <p class="mt-3 text-rakshak-text-dim">No hazards or resources detected.</p>
+        <p class="text-xs text-rakshak-muted mt-1">Try a more detailed emergency message.</p>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+{% endif %}

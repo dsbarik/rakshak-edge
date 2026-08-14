@@ -1,7 +1,15 @@
 llm:
-  model_name: "gemma4:31b-cloud"
+  model: "gemma4:31b-cloud"
   temperature: 0.0
   use_auth: true
 
 nodes:
   max_retries: 3
+
+  parse_node:
+    model: "gpt-oss:20b-cloud"
+    temperature: 0.0
+
+  verify_node:
+    model: "gemma4:31b-cloud"
+    temperature: 0.0

@@ -1,0 +1,29 @@
+<form method="POST" action="/" id="triage-form" class="w-full bg-rakshak-bg-elevated border border-rakshak-border rounded-md p-5 sm:p-7 space-y-5 sm:space-y-7" novalidate>
+  <div>
+    <label for="message" class="field-label text-rakshak-muted mb-2 block">Incoming Message</label>
+    <textarea
+      name="message"
+      id="message"
+      placeholder="Paste an emergency SMS message here..."
+      rows="4"
+      required
+      aria-describedby="message-hint"
+      class="w-full px-4 py-3 bg-rakshak-bg border border-rakshak-border text-rakshak-text text-base rounded-md placeholder-rakshak-muted focus:outline-none focus:border-rakshak-accent focus:ring-2 focus:ring-rakshak-accent/20 resize-vertical min-h-[112px] transition-all duration-200 scrollbar-thin"
+    >{{ original_message }}</textarea>
+    <p id="message-hint" class="mt-2 text-xs text-rakshak-muted text-center">Ctrl+Enter to submit</p>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-3 pt-2">
+    <button
+      type="submit"
+      id="triage-submit"
+      class="stencil flex-1 px-7 py-3 sm:px-10 sm:py-3.5 bg-rakshak-accent hover:bg-rakshak-accent-dim text-rakshak-bg font-semibold text-base uppercase rounded-md border border-rakshak-accent/30 transition-all duration-200 focus-visible-ring active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+    >
+      <span class="flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <span>Triage Message</span>
+      </span>
+    </button>
+    <a href="/" class="stencil flex-1 px-7 py-3 sm:px-10 sm:py-3.5 text-rakshak-text-dim font-medium text-base uppercase rounded-md bg-rakshak-surface border border-rakshak-border hover:border-rakshak-accent/50 hover:text-rakshak-text hover:bg-rakshak-bg-elevated transition-all duration-200 text-center focus-visible-ring">Clear</a>
+  </div>
+</form>

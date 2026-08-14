@@ -11,7 +11,7 @@ def get_llm(model: str | None = None, temperature: float | None = None) -> ChatO
         temperature: Override temperature (default: config's temperature).
     """
     kwargs: dict = {
-        "model": model or settings["llm"]["model_name"],
+        "model": model or settings["llm"]["model"],
         "temperature": temperature
         if temperature is not None
         else settings["llm"]["temperature"],

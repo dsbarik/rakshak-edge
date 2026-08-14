@@ -1,5 +1,5 @@
 import enum
-from typing import List, Literal
+from typing import Literal
 
 from pydantic import AliasChoices, BaseModel, Field
 
@@ -35,8 +35,8 @@ class Resource(BaseModel):
 
 class ParsedMessage(BaseModel):
     intent: Literal["REQUEST", "OFFER", "OTHER"]
-    hazards: List[Hazard]
-    resources: List[Resource]
+    hazards: list[Hazard]
+    resources: list[Resource]
 
 
 class TriageOutput(ParsedMessage):
