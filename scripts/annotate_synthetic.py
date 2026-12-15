@@ -153,11 +153,7 @@ def save_golden(data: dict, directory: Path = GOLDEN_DIR) -> Path:
 
 
 def create_llm(model: str) -> ChatAnthropic:
-    """Create a ChatAnthropic instance via the project's shared get_llm().
-
-    Server-side refusal fallback: if the model declines a message, the API
-    re-runs it on a fallback model instead of failing the annotation.
-    """
+    """Create a ChatAnthropic instance with server-side refusal fallback enabled."""
     from rakshak_edge.llm import get_llm
 
     return get_llm(
