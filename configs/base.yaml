@@ -1,15 +1,11 @@
 llm:
-  model: "gemma4:31b-cloud"
-  temperature: 0.0
-  use_auth: true
+  model: "claude-haiku-5-5"
 
 nodes:
   max_retries: 3
 
   parse_node:
-    model: "gpt-oss:20b-cloud"
-    temperature: 0.0
+    model: "claude-haiku-5-5"
 
   verify_node:
-    model: "gemma4:31b-cloud"
-    temperature: 0.0
+    model: "claude-haiku-5-5"

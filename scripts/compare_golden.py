@@ -90,7 +90,7 @@ async def compare(golden_path: Path):
     golden = load_golden(golden_path)
     samples = golden["samples"]
 
-    pipeline_model = settings["llm"]["model_name"]
+    pipeline_model = settings["llm"]["model"]
     logger.info("Comparing %s samples from %s", len(samples), golden_path.name)
     logger.info(
         "Pipeline model: %s | Golden model: %s (concurrency=%s)",
@@ -284,7 +284,7 @@ async def compare(golden_path: Path):
         return round(100 * num / total, 1)
 
     report = {
-        "pipeline_model": settings["llm"]["model_name"],
+        "pipeline_model": settings["llm"]["model"],
         "golden_model": golden.get("model", "unknown"),
         "total": total,
         "exact_match": {
@@ -368,5 +368,5 @@ async def compare(golden_path: Path):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "data/golden/golden_validation_50.json"
+    path = sys.argv[1] if len(sys.argv) > 1 else "data/golden/golden_synthetic_53.json"
     asyncio.run(compare(Path(path)))

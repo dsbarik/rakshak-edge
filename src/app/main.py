@@ -95,7 +95,7 @@ async def root_triage(request: Request, message: str = Form(...)):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model": settings["llm"]["model_name"]}
+    return {"status": "ok", "model": settings["llm"]["model"]}
 
 
 @app.post(

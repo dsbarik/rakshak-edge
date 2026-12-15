@@ -1,36 +1,36 @@
 {
-  "pipeline_model": "gemma4:31b-cloud",
-  "golden_model": "minimax-m3:cloud",
+  "pipeline_model": "claude-haiku-5-5",
+  "golden_model": "claude-opus-5-5",
   "total": 53,
   "exact_match": {
     "intent": 52,
     "intent_pct": 98.1,
-    "hazard": 49,
-    "hazard_pct": 92.5,
-    "resource": 36,
-    "resource_pct": 67.9
+    "hazard": 46,
+    "hazard_pct": 86.8,
+    "resource": 30,
+    "resource_pct": 56.6
   },
   "subset_match": {
     "intent": 52,
     "intent_pct": 98.1,
-    "hazard": 49,
-    "hazard_pct": 92.5,
-    "resource": 42,
-    "resource_pct": 79.2
+    "hazard": 51,
+    "hazard_pct": 96.2,
+    "resource": 50,
+    "resource_pct": 94.3
   },
   "hazard_category": {
     "COLD": {
       "tp": 4,
       "fp": 0,
-      "fn": 0,
+      "fn": 1,
       "precision": 100.0,
-      "recall": 100.0
+      "recall": 80.0
     },
     "COMMUNICATION_FAILURE": {
-      "tp": 4,
+      "tp": 3,
       "fp": 1,
       "fn": 0,
-      "precision": 80.0,
+      "precision": 75.0,
       "recall": 100.0
     },
     "EARTHQUAKE": {
@@ -49,9 +49,9 @@
     },
     "FLOODS": {
       "tp": 7,
-      "fp": 1,
+      "fp": 0,
       "fn": 0,
-      "precision": 87.5,
+      "precision": 100.0,
       "recall": 100.0
     },
     "GAS_LEAK": {
@@ -62,11 +62,11 @@
       "recall": 100.0
     },
     "POWER_OUTAGE": {
-      "tp": 6,
-      "fp": 1,
-      "fn": 0,
-      "precision": 85.7,
-      "recall": 100.0
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "precision": 100.0,
+      "recall": 83.3
     },
     "SECURITY_THREAT": {
       "tp": 6,
@@ -76,17 +76,17 @@
       "recall": 100.0
     },
     "STORM": {
-      "tp": 7,
-      "fp": 0,
-      "fn": 1,
-      "precision": 100.0,
-      "recall": 87.5
+      "tp": 5,
+      "fp": 1,
+      "fn": 4,
+      "precision": 83.3,
+      "recall": 55.6
     },
     "STRUCTURAL_DAMAGE": {
-      "tp": 13,
-      "fp": 1,
+      "tp": 12,
+      "fp": 0,
       "fn": 0,
-      "precision": 92.9,
+      "precision": 100.0,
       "recall": 100.0
     }
   },
@@ -99,10 +99,10 @@
       "recall": 100.0
     },
     "ELECTRICITY": {
-      "tp": 4,
-      "fp": 1,
+      "tp": 5,
+      "fp": 0,
       "fn": 0,
-      "precision": 80.0,
+      "precision": 100.0,
       "recall": 100.0
     },
     "FOOD": {
@@ -115,44 +115,44 @@
     "HEATING": {
       "tp": 1,
       "fp": 0,
+      "fn": 1,
+      "precision": 100.0,
+      "recall": 50.0
+    },
+    "MEDICAL_HELP": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 4,
+      "precision": 100.0,
+      "recall": 82.6
+    },
+    "SEARCH_AND_RESCUE": {
+      "tp": 17,
+      "fp": 2,
+      "fn": 5,
+      "precision": 89.5,
+      "recall": 77.3
+    },
+    "SECURITY_PERSONNEL": {
+      "tp": 7,
+      "fp": 0,
       "fn": 0,
       "precision": 100.0,
       "recall": 100.0
     },
-    "MEDICAL_HELP": {
-      "tp": 20,
-      "fp": 1,
-      "fn": 2,
-      "precision": 95.2,
-      "recall": 90.9
-    },
-    "SEARCH_AND_RESCUE": {
-      "tp": 23,
-      "fp": 4,
-      "fn": 1,
-      "precision": 85.2,
-      "recall": 95.8
-    },
-    "SECURITY_PERSONNEL": {
-      "tp": 6,
-      "fp": 0,
-      "fn": 1,
-      "precision": 100.0,
-      "recall": 85.7
-    },
     "SHELTER": {
-      "tp": 3,
+      "tp": 4,
       "fp": 0,
-      "fn": 4,
+      "fn": 3,
       "precision": 100.0,
-      "recall": 42.9
+      "recall": 57.1
     },
     "TRANSPORT": {
-      "tp": 8,
-      "fp": 5,
-      "fn": 1,
-      "precision": 61.5,
-      "recall": 88.9
+      "tp": 10,
+      "fp": 1,
+      "fn": 9,
+      "precision": 90.9,
+      "recall": 52.6
     },
     "WATER": {
       "tp": 1,
@@ -162,182 +162,51 @@
       "recall": 50.0
     }
   },
-  "avg_retries": 0.4,
-  "messages_with_retries": 9,
-  "retries_exhausted": 6,
+  "avg_retries": 0.04,
+  "messages_with_retries": 2,
+  "retries_exhausted": 0,
   "intent_disagreements": [
     {
-      "text": "I am a doctor with 5 years emergency experience. I have set up a small clinic in",
+      "text": "Raste mein bada gadha ho gaya. Pani ka pipeline phat gaya. Saari sadak paani se ",
       "pipeline": "REQUEST",
-      "ref": "OFFER",
+      "ref": "OTHER",
       "retries": 0
     }
   ],
   "hazard_disagreements": [
     {
-      "text": "Bijli ki wiring mein short circuit hua. Building ke neeche se dhuaan aa raha hai",
+      "text": "Kohra itna ghana hai ki kuch dikhta nahi. Do log sadak par gir gaye aur mar gaye",
       "pipeline": [
-        "FIRE",
-        "POWER_OUTAGE"
+        "STORM"
       ],
       "ref": [
-        "FIRE"
-      ],
-      "subset": false,
-      "retries": 3
-    },
-    {
-      "text": "Chhat mein se paani tapak raha hai aur deewar mein bohot badi cracks hain. Lagta",
-      "pipeline": [
-        "FLOODS",
-        "STRUCTURAL_DAMAGE"
-      ],
-      "ref": [
-        "STORM",
-        "STRUCTURAL_DAMAGE"
-      ],
-      "subset": false,
-      "retries": 3
-    },
-    {
-      "text": "Naxalite area mein phase hain. Road par blast hua hai. Koi aage nahi badh sakta.",
-      "pipeline": [
-        "SECURITY_THREAT",
-        "STRUCTURAL_DAMAGE"
-      ],
-      "ref": [
-        "SECURITY_THREAT"
+        "COLD"
       ],
       "subset": false,
       "retries": 0
     },
     {
-      "text": "Mera bhai jungle trek par gaya tha. Do din se uska koi contact nahi mil raha. Te",
+      "text": "Pahad se patthar gir rahe hain raste par. Rasta band hai. Teen gaon ka connectio",
       "pipeline": [
-        "COMMUNICATION_FAILURE"
+        "COMMUNICATION_FAILURE",
+        "STRUCTURAL_DAMAGE"
       ],
-      "ref": [],
+      "ref": [
+        "STRUCTURAL_DAMAGE"
+      ],
       "subset": false,
-      "retries": 0
+      "retries": 1
     }
   ],
   "resource_disagreements": [
     {
-      "text": "Water coming from all sides. Five families stuck on first floor with small child",
+      "text": "Andar mat aana! Gas bhari hui hai. Koi light mat karna. Police ko bulao aur logo",
       "pipeline": [
         "SEARCH_AND_RESCUE",
-        "TRANSPORT"
-      ],
-      "ref": [
-        "SEARCH_AND_RESCUE"
-      ],
-      "subset": false,
-      "retries": 0
-    },
-    {
-      "text": "Nadi ka paani har ghante badh raha hai. Humara ghar bahut neeche hai. Koi naav h",
-      "pipeline": [
-        "SEARCH_AND_RESCUE",
-        "TRANSPORT"
-      ],
-      "ref": [
-        "TRANSPORT"
-      ],
-      "subset": false,
-      "retries": 0
-    },
-    {
-      "text": "Peda! Peda gir rahe hain! Teen ped hamare ghar ke upar gir gaye. Maa andar phase",
-      "pipeline": [
-        "MEDICAL_HELP",
-        "SEARCH_AND_RESCUE"
-      ],
-      "ref": [
-        "SEARCH_AND_RESCUE"
-      ],
-      "subset": false,
-      "retries": 0
-    },
-    {
-      "text": "Jungle mein aag lag gayi. Hawa ki taraf se gaon ki taraf badh rahi hai. Sab log ",
-      "pipeline": [
-        "SEARCH_AND_RESCUE",
-        "TRANSPORT"
-      ],
-      "ref": [
-        "SEARCH_AND_RESCUE",
-        "SHELTER"
-      ],
-      "subset": false,
-      "retries": 3
-    },
-    {
-      "text": "Basement se gas ki smell aa rahi hai kal se. Kisi ne andar ka darwaza band kar d",
-      "pipeline": [
-        "SEARCH_AND_RESCUE"
-      ],
-      "ref": [
-        "MEDICAL_HELP"
-      ],
-      "subset": false,
-      "retries": 3
-    },
-    {
-      "text": "Factory ke paas rehne walo ko gas leak ki vajah se hospital bhej diya. Ab hum bh",
-      "pipeline": [
-        "MEDICAL_HELP",
-        "TRANSPORT"
-      ],
-      "ref": [
-        "MEDICAL_HELP"
-      ],
-      "subset": false,
-      "retries": 0
-    },
-    {
-      "text": "Transformer blast ho gaya. Pura sheher andhera hai raat ko. Choron ka dar hai. K",
-      "pipeline": [
-        "ELECTRICITY",
         "SECURITY_PERSONNEL"
       ],
       "ref": [
-        "SECURITY_PERSONNEL"
-      ],
-      "subset": false,
-      "retries": 0
-    },
-    {
-      "text": "Lift band hai teen din se. Building 12 floor hai. Mera grandfather 10th floor pa",
-      "pipeline": [
-        "MEDICAL_HELP",
-        "TRANSPORT"
-      ],
-      "ref": [
-        "MEDICAL_HELP"
-      ],
-      "subset": false,
-      "retries": 0
-    },
-    {
-      "text": "Chhat mein se paani tapak raha hai aur deewar mein bohot badi cracks hain. Lagta",
-      "pipeline": [
-        "SEARCH_AND_RESCUE",
-        "SHELTER"
-      ],
-      "ref": [
-        "SHELTER"
-      ],
-      "subset": false,
-      "retries": 3
-    },
-    {
-      "text": "Pul ka hissa dhah gaya baarish mein. Hum is side phase hain aur doosri taraf med",
-      "pipeline": [
-        "SEARCH_AND_RESCUE",
-        "TRANSPORT"
-      ],
-      "ref": [
-        "MEDICAL_HELP",
+        "SECURITY_PERSONNEL",
         "TRANSPORT"
       ],
       "subset": false,
@@ -351,6 +220,21 @@
       "ref": [],
       "subset": false,
       "retries": 0
+    },
+    {
+      "text": "Naxalite area mein phase hain. Road par blast hua hai. Koi aage nahi badh sakta.",
+      "pipeline": [
+        "FOOD",
+        "SEARCH_AND_RESCUE",
+        "SECURITY_PERSONNEL"
+      ],
+      "ref": [
+        "FOOD",
+        "SECURITY_PERSONNEL",
+        "TRANSPORT"
+      ],
+      "subset": false,
+      "retries": 1
     }
   ]
 }

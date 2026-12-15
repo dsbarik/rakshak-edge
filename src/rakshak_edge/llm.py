@@ -1,24 +1,18 @@
-from langchain_ollama import ChatOllama
+from langchain_anthropic import ChatAnthropic
 
 from rakshak_edge.config import settings
 
 
-def get_llm(model: str | None = None, temperature: float | None = None) -> ChatOllama:
-    """Create a configured ChatOllama instance.
+def get_llm(model: str | None = None, **kwargs) -> ChatAnthropic:
+    """Create a configured ChatAnthropic instance.
+
+    Credentials come from ANTHROPIC_API_KEY or an `ant auth login` profile.
+    No temperature: current Claude models reject sampling params with a 400.
 
     Args:
-        model: Override the model name from config (default: config's model_name).
-        temperature: Override temperature (default: config's temperature).
+        model: Override the model name from config (default: config's llm.model).
+        **kwargs: Extra ChatAnthropic arguments (e.g. betas, model_kwargs).
     """
-    kwargs: dict = {
-        "model": model or settings["llm"]["model"],
-        "temperature": temperature
-        if temperature is not None
-        else settings["llm"]["temperature"],
-    }
-    if settings.get("api_key"):
-        kwargs["api_key"] = settings["api_key"]
-    if settings.get("base_url"):
-        kwargs["base_url"] = settings["base_url"]
-
-    return ChatOllama(**kwargs)
+    return ChatAnthropic(
+        model=model or settings["llm"]["model"], max_tokens=16000, **kwargs
+    )

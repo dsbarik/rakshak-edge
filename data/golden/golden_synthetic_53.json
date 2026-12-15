@@ -1,5 +1,5 @@
 {
-  "model": "minimax-m3:cloud",
+  "model": "claude-opus-5-5",
   "split": "synthetic_validation",
   "count": 53,
   "errors": 0,
@@ -19,6 +19,10 @@
           {
             "type": "SEARCH_AND_RESCUE",
             "severity": 4
+          },
+          {
+            "type": "TRANSPORT",
+            "severity": 3
           }
         ]
       },
@@ -41,6 +45,10 @@
           {
             "type": "FLOODS",
             "severity": 4
+          },
+          {
+            "type": "STRUCTURAL_DAMAGE",
+            "severity": 3
           }
         ],
         "resources": [
@@ -49,8 +57,12 @@
             "severity": 4
           },
           {
+            "type": "SEARCH_AND_RESCUE",
+            "severity": 3
+          },
+          {
             "type": "SHELTER",
-            "severity": 4
+            "severity": 3
           },
           {
             "type": "WATER",
@@ -83,6 +95,10 @@
         "resources": [
           {
             "type": "SEARCH_AND_RESCUE",
+            "severity": 4
+          },
+          {
+            "type": "TRANSPORT",
             "severity": 4
           }
         ]
@@ -134,7 +150,7 @@
         "hazards": [
           {
             "type": "FLOODS",
-            "severity": 2
+            "severity": 3
           }
         ],
         "resources": [
@@ -172,7 +188,7 @@
         "resources": [
           {
             "type": "SHELTER",
-            "severity": 3
+            "severity": 4
           }
         ]
       },
@@ -201,7 +217,7 @@
         "resources": [
           {
             "type": "FOOD",
-            "severity": 4
+            "severity": 3
           }
         ]
       },
@@ -222,6 +238,10 @@
         "intent": "REQUEST",
         "hazards": [
           {
+            "type": "STORM",
+            "severity": 3
+          },
+          {
             "type": "STRUCTURAL_DAMAGE",
             "severity": 4
           }
@@ -230,6 +250,10 @@
           {
             "type": "SEARCH_AND_RESCUE",
             "severity": 4
+          },
+          {
+            "type": "MEDICAL_HELP",
+            "severity": 3
           }
         ]
       },
@@ -267,7 +291,7 @@
           },
           {
             "type": "MEDICAL_HELP",
-            "severity": 3
+            "severity": 4
           }
         ]
       },
@@ -326,15 +350,19 @@
           {
             "type": "FIRE",
             "severity": 4
+          },
+          {
+            "type": "STORM",
+            "severity": 2
           }
         ],
         "resources": [
           {
-            "type": "SEARCH_AND_RESCUE",
-            "severity": 4
+            "type": "TRANSPORT",
+            "severity": 3
           },
           {
-            "type": "SHELTER",
+            "type": "SEARCH_AND_RESCUE",
             "severity": 3
           }
         ]
@@ -362,7 +390,7 @@
           },
           {
             "type": "GAS_LEAK",
-            "severity": 4
+            "severity": 3
           }
         ],
         "resources": [
@@ -372,7 +400,7 @@
           },
           {
             "type": "MEDICAL_HELP",
-            "severity": 4
+            "severity": 3
           }
         ]
       },
@@ -395,13 +423,13 @@
         "hazards": [
           {
             "type": "FIRE",
-            "severity": 3
+            "severity": 4
           }
         ],
         "resources": [
           {
             "type": "SEARCH_AND_RESCUE",
-            "severity": 3
+            "severity": 4
           },
           {
             "type": "MEDICAL_HELP",
@@ -470,11 +498,11 @@
         "resources": [
           {
             "type": "WATER",
-            "severity": 3
+            "severity": 2
           },
           {
             "type": "MEDICAL_HELP",
-            "severity": 3
+            "severity": 2
           }
         ]
       },
@@ -507,6 +535,10 @@
           {
             "type": "MEDICAL_HELP",
             "severity": 4
+          },
+          {
+            "type": "HEATING",
+            "severity": 3
           }
         ]
       },
@@ -529,17 +561,17 @@
         "hazards": [
           {
             "type": "COLD",
-            "severity": 4
+            "severity": 3
           }
         ],
         "resources": [
           {
             "type": "CLOTHING",
-            "severity": 4
+            "severity": 3
           },
           {
             "type": "HEATING",
-            "severity": 4
+            "severity": 3
           }
         ]
       },
@@ -561,7 +593,7 @@
         "intent": "REQUEST",
         "hazards": [
           {
-            "type": "STORM",
+            "type": "COLD",
             "severity": 3
           }
         ],
@@ -716,7 +748,7 @@
           },
           {
             "type": "MEDICAL_HELP",
-            "severity": 3
+            "severity": 4
           }
         ]
       },
@@ -745,7 +777,11 @@
         "resources": [
           {
             "type": "SEARCH_AND_RESCUE",
-            "severity": 4
+            "severity": 3
+          },
+          {
+            "type": "SHELTER",
+            "severity": 3
           }
         ]
       },
@@ -769,10 +805,6 @@
           {
             "type": "EARTHQUAKE",
             "severity": 3
-          },
-          {
-            "type": "STRUCTURAL_DAMAGE",
-            "severity": 3
           }
         ],
         "resources": [
@@ -781,7 +813,7 @@
             "severity": 4
           },
           {
-            "type": "SEARCH_AND_RESCUE",
+            "type": "TRANSPORT",
             "severity": 3
           }
         ]
@@ -815,10 +847,6 @@
           {
             "type": "TRANSPORT",
             "severity": 3
-          },
-          {
-            "type": "SEARCH_AND_RESCUE",
-            "severity": 3
           }
         ]
       },
@@ -847,11 +875,15 @@
         ],
         "resources": [
           {
-            "type": "SHELTER",
-            "severity": 4
+            "type": "MEDICAL_HELP",
+            "severity": 3
           },
           {
-            "type": "MEDICAL_HELP",
+            "type": "SHELTER",
+            "severity": 3
+          },
+          {
+            "type": "TRANSPORT",
             "severity": 3
           }
         ]
@@ -880,11 +912,11 @@
         "resources": [
           {
             "type": "SECURITY_PERSONNEL",
-            "severity": 4
+            "severity": 3
           },
           {
-            "type": "SEARCH_AND_RESCUE",
-            "severity": 4
+            "type": "TRANSPORT",
+            "severity": 3
           }
         ]
       },
@@ -915,8 +947,8 @@
             "severity": 4
           },
           {
-            "type": "SEARCH_AND_RESCUE",
-            "severity": 4
+            "type": "TRANSPORT",
+            "severity": 3
           }
         ]
       },
@@ -944,8 +976,8 @@
         ],
         "resources": [
           {
-            "type": "MEDICAL_HELP",
-            "severity": 2
+            "type": "SEARCH_AND_RESCUE",
+            "severity": 3
           }
         ]
       },
@@ -966,12 +998,16 @@
         "hazards": [
           {
             "type": "GAS_LEAK",
-            "severity": 3
+            "severity": 4
           }
         ],
         "resources": [
           {
             "type": "MEDICAL_HELP",
+            "severity": 4
+          },
+          {
+            "type": "TRANSPORT",
             "severity": 3
           }
         ]
@@ -994,12 +1030,16 @@
         "hazards": [
           {
             "type": "POWER_OUTAGE",
-            "severity": 2
+            "severity": 3
           }
         ],
         "resources": [
           {
             "type": "ELECTRICITY",
+            "severity": 3
+          },
+          {
+            "type": "MEDICAL_HELP",
             "severity": 3
           }
         ]
@@ -1058,13 +1098,17 @@
           },
           {
             "type": "SECURITY_THREAT",
-            "severity": 3
+            "severity": 2
           }
         ],
         "resources": [
           {
             "type": "SECURITY_PERSONNEL",
             "severity": 3
+          },
+          {
+            "type": "ELECTRICITY",
+            "severity": 2
           }
         ]
       },
@@ -1094,6 +1138,10 @@
           {
             "type": "MEDICAL_HELP",
             "severity": 3
+          },
+          {
+            "type": "TRANSPORT",
+            "severity": 2
           }
         ]
       },
@@ -1115,7 +1163,7 @@
         "hazards": [
           {
             "type": "POWER_OUTAGE",
-            "severity": 2
+            "severity": 3
           }
         ],
         "resources": [
@@ -1158,6 +1206,10 @@
           {
             "type": "SHELTER",
             "severity": 4
+          },
+          {
+            "type": "TRANSPORT",
+            "severity": 2
           }
         ]
       },
@@ -1177,12 +1229,12 @@
         "intent": "REQUEST",
         "hazards": [
           {
-            "type": "STORM",
-            "severity": 2
-          },
-          {
             "type": "STRUCTURAL_DAMAGE",
             "severity": 3
+          },
+          {
+            "type": "STORM",
+            "severity": 2
           }
         ],
         "resources": [
@@ -1193,6 +1245,10 @@
           {
             "type": "MEDICAL_HELP",
             "severity": 3
+          },
+          {
+            "type": "SEARCH_AND_RESCUE",
+            "severity": 2
           }
         ]
       },
@@ -1225,10 +1281,6 @@
         "resources": [
           {
             "type": "SHELTER",
-            "severity": 3
-          },
-          {
-            "type": "SEARCH_AND_RESCUE",
             "severity": 2
           }
         ]
@@ -1248,14 +1300,10 @@
     {
       "input_text": "Raste mein bada gadha ho gaya. Pani ka pipeline phat gaya. Saari sadak paani se bhar gayi aur traffic band hai.",
       "reference": {
-        "intent": "REQUEST",
+        "intent": "OTHER",
         "hazards": [
           {
             "type": "FLOODS",
-            "severity": 2
-          },
-          {
-            "type": "STRUCTURAL_DAMAGE",
             "severity": 2
           }
         ],
@@ -1289,7 +1337,7 @@
         "resources": [
           {
             "type": "SHELTER",
-            "severity": 3
+            "severity": 2
           }
         ]
       },
@@ -1311,21 +1359,17 @@
         "hazards": [
           {
             "type": "SECURITY_THREAT",
-            "severity": 4
-          },
-          {
-            "type": "COMMUNICATION_FAILURE",
             "severity": 3
           }
         ],
         "resources": [
           {
             "type": "SECURITY_PERSONNEL",
-            "severity": 4
+            "severity": 3
           },
           {
             "type": "MEDICAL_HELP",
-            "severity": 4
+            "severity": 3
           }
         ]
       },
@@ -1358,7 +1402,7 @@
           },
           {
             "type": "SEARCH_AND_RESCUE",
-            "severity": 4
+            "severity": 3
           }
         ]
       },
@@ -1380,7 +1424,7 @@
         "hazards": [
           {
             "type": "SECURITY_THREAT",
-            "severity": 4
+            "severity": 3
           }
         ],
         "resources": [
@@ -1389,11 +1433,11 @@
             "severity": 3
           },
           {
-            "type": "TRANSPORT",
+            "type": "SECURITY_PERSONNEL",
             "severity": 3
           },
           {
-            "type": "SECURITY_PERSONNEL",
+            "type": "TRANSPORT",
             "severity": 3
           }
         ]
@@ -1416,17 +1460,17 @@
         "hazards": [
           {
             "type": "SECURITY_THREAT",
-            "severity": 4
+            "severity": 3
           }
         ],
         "resources": [
           {
             "type": "SEARCH_AND_RESCUE",
-            "severity": 4
+            "severity": 3
           },
           {
             "type": "SECURITY_PERSONNEL",
-            "severity": 4
+            "severity": 3
           }
         ]
       },
@@ -1447,13 +1491,13 @@
         "hazards": [
           {
             "type": "SECURITY_THREAT",
-            "severity": 3
+            "severity": 4
           }
         ],
         "resources": [
           {
             "type": "SECURITY_PERSONNEL",
-            "severity": 3
+            "severity": 4
           }
         ]
       },
@@ -1527,11 +1571,11 @@
         "hazards": [
           {
             "type": "COMMUNICATION_FAILURE",
-            "severity": 2
+            "severity": 3
           },
           {
             "type": "POWER_OUTAGE",
-            "severity": 2
+            "severity": 3
           }
         ],
         "resources": [
@@ -1641,7 +1685,7 @@
         "resources": [
           {
             "type": "MEDICAL_HELP",
-            "severity": 3
+            "severity": 2
           }
         ]
       },

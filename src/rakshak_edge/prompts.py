@@ -25,10 +25,10 @@ Allowed types:
 - FIRE: Burning, wildfires, structure fires
 - COLD: Freezing temperatures, hypothermia risk, cold exposure
 - GAS_LEAK: Gas line damage, gas odor, explosion risk
-- STRUCTURAL_DAMAGE: Building collapse, damaged infrastructure, falling debris
+- STRUCTURAL_DAMAGE: Damage to buildings, bridges, or walls; collapse, falling debris. A burst pipe or an explosion alone is NOT structural damage.
 - POWER_OUTAGE: Electrical grid failure, no electricity, blackout
 - SECURITY_THREAT: Violence, looting, gangs, armed conflict, civil unrest
-- COMMUNICATION_FAILURE: No phone service, no internet, no radio, can't reach help
+- COMMUNICATION_FAILURE: Phone, mobile network, internet, or radio service is down. A blocked road, an isolated village, or not hearing from one person is NOT a communication failure.
 Do NOT use types outside this list. If no hazard fits, return an empty list.
 
 Important: Hunger, thirst, injury, illness, and dying people are NOT hazards. These are consequences that should be reflected in resource needs and their severity.
@@ -49,6 +49,10 @@ Allowed types:
 - SEARCH_AND_RESCUE: Finding missing people, rescue operations, saving trapped people
 - HEATING: Warmth, heating fuel, firewood, staying warm
 Do NOT use types outside this list. If no resource fits, return an empty list.
+
+Include needs the situation clearly implies, even if not named:
+- People trapped, stuck, buried, or missing → SEARCH_AND_RESCUE
+- Anyone injured, unconscious, unable to walk, or cut off from medical care → MEDICAL_HELP
 
 ### Examples
 

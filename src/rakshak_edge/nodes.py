@@ -4,13 +4,14 @@ from rakshak_edge.prompts import final_prompt, verify_prompt
 from rakshak_edge.schema import ParsedMessage, Priority, TriageOutput
 from rakshak_edge.state import TriageState
 
-llm = get_llm()
 parse_node_llm = get_llm(**settings["nodes"]["parse_node"])
 verify_node_llm = get_llm(**settings["nodes"]["verify_node"])
 
 
 async def parse_node(state: TriageState) -> dict:
-    chain = final_prompt | parse_node_llm.with_structured_output(ParsedMessage)
+    chain = final_prompt | parse_node_llm.with_structured_output(
+        ParsedMessage, method="json_schema"
+    )
     response: ParsedMessage = await chain.ainvoke({"input_text": state["message"]})
     return {"parsed": response}
 
@@ -40,7 +41,7 @@ async def verify_node(state: TriageState) -> dict:
             "extracted": extracted,
         }
     )
-    text = r.content.strip()
+    text = r.text.strip()
     errors = (
         []
         if text == "NONE"

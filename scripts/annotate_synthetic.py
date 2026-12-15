@@ -8,7 +8,7 @@ golden dataset for comparison.
 Processes samples concurrently via asyncio.Semaphore for speed.
 
 Usage:
-    uv run python scripts/annotate_synthetic.py [--limit N] [--model minimax-m3:cloud] [--concurrency 4]
+    uv run python scripts/annotate_synthetic.py [--limit N] [--model claude-opus-5-5] [--concurrency 4]
 """
 
 import asyncio
@@ -18,8 +18,10 @@ import time
 from pathlib import Path
 
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_ollama import ChatOllama
+from langchain_anthropic import ChatAnthropic
 
+from rakshak_edge.prompts import TRIAGE_SYSTEM_PROMPT
+from rakshak_edge.schema import ParsedMessage
 from rakshak_edge.utils.logger import setup_logger
 
 setup_logger()
@@ -30,86 +32,11 @@ GOLDEN_DIR = ROOT_DIR / "data" / "golden"
 
 DEFAULT_CONCURRENCY = 4
 
-# ── Annotation prompt (mirrors prompts.py → keep in sync) ─────────────
-
-ANNOTATION_PROMPT = """You are an expert disaster response triage AI. Extract structured data from emergency messages.
-
-## Instructions
-Analyze the message step by step, then extract the required fields.
-
-### 1. Intent Classification
-- **REQUEST**: Sender is asking for help, rescue, supplies, or assistance. An active life-threatening situation (flooding, fire, building collapse, trapped people, severe injury, etc.) is an implicit REQUEST even without "help" or "please" language.
-- **OFFER**: Sender is offering to provide help, resources, or volunteer.
-- **OTHER**: Purely informational updates, news reports, or casual conversation. Do NOT use OTHER for messages describing an active disaster or life-threatening situation.
-
-### 2. Severity Levels (used for both hazards and resources)
-- **1 (MILD)**: Mentioned but no immediate urgency
-- **2 (MODERATE)**: Actively occurring but manageable
-- **3 (SEVERE)**: Significant damage or urgent need
-- **4 (EXTREME)**: Life-threatening, catastrophic
-
-### 3. Hazard Extraction
-Identify the external disaster or danger causing the situation. Hazards are the *cause*, not the consequence.
-Allowed types:
-- FLOODS: Flooding, rising water, inundation
-- STORM: Hurricanes, cyclones, severe weather, heavy rain, wind
-- EARTHQUAKE: Seismic activity, tremors, ground shaking
-- FIRE: Burning, wildfires, structure fires
-- COLD: Freezing temperatures, hypothermia risk, cold exposure
-- GAS_LEAK: Gas line damage, gas odor, explosion risk
-- STRUCTURAL_DAMAGE: Building collapse, damaged infrastructure, falling debris
-- POWER_OUTAGE: Electrical grid failure, no electricity, blackout
-- SECURITY_THREAT: Violence, looting, gangs, armed conflict, civil unrest
-- COMMUNICATION_FAILURE: No phone service, no internet, no radio, can't reach help
-Do NOT use types outside this list. If no hazard fits, return an empty list.
-
-Important: Hunger, thirst, injury, illness, and dying people are NOT hazards. These are consequences that should be reflected in resource needs and their severity.
-
-If intent is OFFER, hazards list must be empty.
-
-### 4. Resource Extraction
-Identify what is needed or offered. For each resource, assign severity (1-4) based on urgency.
-Allowed types:
-- WATER: Drinking water, clean water, hydration
-- FOOD: Food, meals, nutrition, hunger relief
-- SHELTER: Housing, roof, protection from elements, tents
-- MEDICAL_HELP: Doctors, hospitals, medicine, first aid, ambulance
-- CLOTHING: Clothes, blankets, warm garments
-- TRANSPORT: Vehicles, transportation, evacuation, moving people/supplies
-- ELECTRICITY: Power, electrical grid, generators, batteries, lighting
-- SECURITY_PERSONNEL: Police, security guards, military, protection from violence
-- SEARCH_AND_RESCUE: Finding missing people, rescue operations, saving trapped people
-- HEATING: Warmth, heating fuel, firewood, staying warm
-Do NOT use types outside this list. If no resource fits, return an empty list.
-
-### Examples
-
-Message: "I was hit in the stomach. Need a doctor."
-Output: {{"intent": "REQUEST", "hazards": [], "resources": [{{"type": "MEDICAL_HELP", "severity": 3}}]}}
-
-Message: "Looking for my daughter, haven't heard from her since the earthquake."
-Output: {{"intent": "REQUEST", "hazards": [{{"type": "EARTHQUAKE", "severity": 2}}], "resources": [{{"type": "SEARCH_AND_RESCUE", "severity": 3}}]}}
-
-Message: "We are dying of hunger and thirst, please send help."
-Output: {{"intent": "REQUEST", "hazards": [], "resources": [{{"type": "WATER", "severity": 4}}, {{"type": "FOOD", "severity": 4}}]}}
-
-Message: "People are trapped under collapsed buildings after the earthquake."
-Output: {{"intent": "REQUEST", "hazards": [{{"type": "EARTHQUAKE", "severity": 4}}, {{"type": "STRUCTURAL_DAMAGE", "severity": 4}}], "resources": [{{"type": "SEARCH_AND_RESCUE", "severity": 4}}, {{"type": "MEDICAL_HELP", "severity": 4}}]}}
-
-### Output Format
-Respond with ONLY a JSON object. No markdown, no backticks, no explanation.
-
-Rules:
-- severity is an integer 1-4, not a word
-- empty arrays if no hazards or resources: []
-- OTHER messages still extract any hazards/resources mentioned
-- Respond with NOTHING except the JSON object"""
-
-# ── Prompt template (same pattern as nodes.py) ──────────────────────
+# ── Prompt template (same system prompt as the triage pipeline) ─────
 
 ANNOTATION_CHAIN = ChatPromptTemplate.from_messages(
     [
-        ("system", ANNOTATION_PROMPT),
+        ("system", TRIAGE_SYSTEM_PROMPT),
         ("user", "Message: {message}"),
     ]
 )
@@ -138,26 +65,20 @@ def load_samples(path: Path) -> list[dict]:
 # ── Annotation functions ─────────────────────────────────────────────
 
 
-def parse_annotation(raw: str) -> dict:
-    """Parse the model's raw response into a structured annotation dict."""
-    try:
-        parsed = json.loads(raw)
-    except json.JSONDecodeError:
-        logger.warning("Non-JSON response: %s", raw[:200])
-        parsed = {"intent": "OTHER", "hazards": [], "resources": []}
-    return parsed
-
-
-async def annotate_one(llm: ChatOllama, message: str, sem: asyncio.Semaphore) -> dict:
+async def annotate_one(
+    llm: ChatAnthropic, message: str, sem: asyncio.Semaphore
+) -> dict:
     """Annotate a single message. Returns the structured annotation dict."""
     async with sem:
-        chain = ANNOTATION_CHAIN | llm
-        response = await chain.ainvoke({"message": message})
-    return parse_annotation(response.content)
+        chain = ANNOTATION_CHAIN | llm.with_structured_output(
+            ParsedMessage, method="json_schema"
+        )
+        response: ParsedMessage = await chain.ainvoke({"message": message})
+    return response.model_dump(mode="json", by_alias=True)
 
 
 async def annotate_batch(
-    llm: ChatOllama,
+    llm: ChatAnthropic,
     samples: list[dict],
     concurrency: int = DEFAULT_CONCURRENCY,
 ) -> tuple[list[dict], list[dict]]:
@@ -205,7 +126,7 @@ async def annotate_batch(
 
 
 def to_golden_json(
-    results: list[dict], errors: list[dict], model: str = "minimax-m3:cloud"
+    results: list[dict], errors: list[dict], model: str = "claude-opus-5-5"
 ) -> dict:
     """Convert annotation results into golden dataset format (pure)."""
     return {
@@ -231,11 +152,19 @@ def save_golden(data: dict, directory: Path = GOLDEN_DIR) -> Path:
 # ── LLM factory (delegates to project's shared get_llm) ─────────────
 
 
-def create_llm(model: str, temperature: float = 0.0) -> ChatOllama:
-    """Create a ChatOllama instance. Delegates to the project's shared get_llm()."""
+def create_llm(model: str) -> ChatAnthropic:
+    """Create a ChatAnthropic instance via the project's shared get_llm().
+
+    Server-side refusal fallback: if the model declines a message, the API
+    re-runs it on a fallback model instead of failing the annotation.
+    """
     from rakshak_edge.llm import get_llm
 
-    return get_llm(model=model, temperature=temperature)
+    return get_llm(
+        model=model,
+        betas=["server-side-fallback-2026-07-01"],
+        model_kwargs={"fallbacks": "default"},
+    )
 
 
 # ── Entry point ─────────────────────────────────────────────────────
@@ -252,8 +181,8 @@ async def main():
     )
     parser.add_argument(
         "--model",
-        default="minimax-m3:cloud",
-        help="Ollama model (default: minimax-m3:cloud)",
+        default="claude-opus-5-5",
+        help="Claude model (default: claude-opus-5-5)",
     )
     parser.add_argument(
         "--concurrency",
@@ -274,7 +203,6 @@ async def main():
     print(
         f"Concurrency: {args.concurrency} — this will be ~{args.concurrency}x faster than sequential."
     )
-    print("Make sure you are signed in: ollama signin")
 
     results, errors = await annotate_batch(llm, samples, concurrency=args.concurrency)
     golden = to_golden_json(results, errors, model=args.model)
