@@ -178,7 +178,7 @@
         "hazards": [
           {
             "type": "STORM",
-            "severity": 3
+            "severity": 4
           },
           {
             "type": "STRUCTURAL_DAMAGE",
@@ -350,16 +350,12 @@
           {
             "type": "FIRE",
             "severity": 4
-          },
-          {
-            "type": "STORM",
-            "severity": 2
           }
         ],
         "resources": [
           {
             "type": "TRANSPORT",
-            "severity": 3
+            "severity": 4
           },
           {
             "type": "SEARCH_AND_RESCUE",
@@ -539,6 +535,10 @@
           {
             "type": "HEATING",
             "severity": 3
+          },
+          {
+            "type": "WATER",
+            "severity": 2
           }
         ]
       },
@@ -567,7 +567,7 @@
         "resources": [
           {
             "type": "CLOTHING",
-            "severity": 3
+            "severity": 4
           },
           {
             "type": "HEATING",
@@ -593,7 +593,7 @@
         "intent": "REQUEST",
         "hazards": [
           {
-            "type": "COLD",
+            "type": "STORM",
             "severity": 3
           }
         ],
@@ -658,12 +658,12 @@
         "intent": "REQUEST",
         "hazards": [
           {
-            "type": "STORM",
+            "type": "COLD",
             "severity": 3
           },
           {
-            "type": "COLD",
-            "severity": 3
+            "type": "STORM",
+            "severity": 2
           }
         ],
         "resources": [
@@ -875,11 +875,11 @@
         ],
         "resources": [
           {
-            "type": "MEDICAL_HELP",
+            "type": "SHELTER",
             "severity": 3
           },
           {
-            "type": "SHELTER",
+            "type": "MEDICAL_HELP",
             "severity": 3
           },
           {
@@ -974,12 +974,7 @@
             "severity": 3
           }
         ],
-        "resources": [
-          {
-            "type": "SEARCH_AND_RESCUE",
-            "severity": 3
-          }
-        ]
+        "resources": []
       },
       "reference_hints": {
         "intent": "REQUEST",
@@ -1040,7 +1035,7 @@
           },
           {
             "type": "MEDICAL_HELP",
-            "severity": 3
+            "severity": 2
           }
         ]
       },
@@ -1128,20 +1123,11 @@
       "input_text": "Lift band hai teen din se. Building 12 floor hai. Mera grandfather 10th floor par hai. Dawa khatam ho gayi. Koi le ja sakta hai?",
       "reference": {
         "intent": "REQUEST",
-        "hazards": [
-          {
-            "type": "POWER_OUTAGE",
-            "severity": 2
-          }
-        ],
+        "hazards": [],
         "resources": [
           {
             "type": "MEDICAL_HELP",
             "severity": 3
-          },
-          {
-            "type": "TRANSPORT",
-            "severity": 2
           }
         ]
       },
@@ -1196,20 +1182,12 @@
           {
             "type": "STRUCTURAL_DAMAGE",
             "severity": 4
-          },
-          {
-            "type": "STORM",
-            "severity": 2
           }
         ],
         "resources": [
           {
             "type": "SHELTER",
-            "severity": 4
-          },
-          {
-            "type": "TRANSPORT",
-            "severity": 2
+            "severity": 3
           }
         ]
       },
@@ -1465,11 +1443,11 @@
         ],
         "resources": [
           {
-            "type": "SEARCH_AND_RESCUE",
-            "severity": 3
+            "type": "SECURITY_PERSONNEL",
+            "severity": 4
           },
           {
-            "type": "SECURITY_PERSONNEL",
+            "type": "SEARCH_AND_RESCUE",
             "severity": 3
           }
         ]
@@ -1611,7 +1589,7 @@
           },
           {
             "type": "COMMUNICATION_FAILURE",
-            "severity": 3
+            "severity": 2
           }
         ],
         "resources": [

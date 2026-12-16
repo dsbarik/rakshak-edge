@@ -207,18 +207,18 @@ Pipeline: <code>claude-haiku-5-5</code> | Golden: <code>claude-opus-5-5</code> |
   </tr>
   <tr>
     <td><b>Intent</b></td>
-    <td><b>98.1%</b></td>
-    <td><b>98.1%</b></td>
-  </tr>
-  <tr>
-    <td><b>Hazards</b></td>
-    <td><b>86.8%</b></td>
+    <td><b>96.2%</b></td>
     <td><b>96.2%</b></td>
   </tr>
   <tr>
+    <td><b>Hazards</b></td>
+    <td><b>96.2%</b></td>
+    <td><b>100.0%</b></td>
+  </tr>
+  <tr>
     <td><b>Resources</b></td>
-    <td><b>56.6%</b></td>
-    <td><b>94.3%</b></td>
+    <td><b>60.4%</b></td>
+    <td><b>92.5%</b></td>
   </tr>
 </table>
 
@@ -235,15 +235,15 @@ Previous baseline: <code>gemma4:31b-cloud</code> scored 98.1% intent, 92.5% haza
     <th>Precision</th>
     <th>Recall</th>
   </tr>
-  <tr><td>COLD</td><td>4</td><td>0</td><td>1</td><td>100.0%</td><td>80.0%</td></tr>
-  <tr><td>COMMUNICATION_FAILURE</td><td>3</td><td>1</td><td>0</td><td>75.0%</td><td>100.0%</td></tr>
+  <tr><td>COLD</td><td>4</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
+  <tr><td>COMMUNICATION_FAILURE</td><td>3</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
   <tr><td>EARTHQUAKE</td><td>6</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
   <tr><td>FIRE</td><td>5</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
   <tr><td>FLOODS</td><td>7</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
   <tr><td>GAS_LEAK</td><td>6</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
-  <tr><td>POWER_OUTAGE</td><td>5</td><td>0</td><td>1</td><td>100.0%</td><td>83.3%</td></tr>
+  <tr><td>POWER_OUTAGE</td><td>5</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
   <tr><td>SECURITY_THREAT</td><td>6</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
-  <tr><td>STORM</td><td>5</td><td>1</td><td>4</td><td>83.3%</td><td>55.6%</td></tr>
+  <tr><td>STORM</td><td>6</td><td>0</td><td>2</td><td>100.0%</td><td>75.0%</td></tr>
   <tr><td>STRUCTURAL_DAMAGE</td><td>12</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
 </table>
 
@@ -263,11 +263,11 @@ Previous baseline: <code>gemma4:31b-cloud</code> scored 98.1% intent, 92.5% haza
   <tr><td>FOOD</td><td>6</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
   <tr><td>HEATING</td><td>1</td><td>0</td><td>1</td><td>100.0%</td><td>50.0%</td></tr>
   <tr><td>MEDICAL_HELP</td><td>19</td><td>0</td><td>4</td><td>100.0%</td><td>82.6%</td></tr>
-  <tr><td>SEARCH_AND_RESCUE</td><td>17</td><td>2</td><td>5</td><td>89.5%</td><td>77.3%</td></tr>
-  <tr><td>SECURITY_PERSONNEL</td><td>7</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr>
-  <tr><td>SHELTER</td><td>4</td><td>0</td><td>3</td><td>100.0%</td><td>57.1%</td></tr>
-  <tr><td>TRANSPORT</td><td>10</td><td>1</td><td>9</td><td>90.9%</td><td>52.6%</td></tr>
-  <tr><td>WATER</td><td>1</td><td>0</td><td>1</td><td>100.0%</td><td>50.0%</td></tr>
+  <tr><td>SEARCH_AND_RESCUE</td><td>16</td><td>2</td><td>5</td><td>88.9%</td><td>76.2%</td></tr>
+  <tr><td>SECURITY_PERSONNEL</td><td>6</td><td>0</td><td>1</td><td>100.0%</td><td>85.7%</td></tr>
+  <tr><td>SHELTER</td><td>5</td><td>0</td><td>2</td><td>100.0%</td><td>71.4%</td></tr>
+  <tr><td>TRANSPORT</td><td>10</td><td>2</td><td>7</td><td>83.3%</td><td>58.8%</td></tr>
+  <tr><td>WATER</td><td>1</td><td>0</td><td>2</td><td>100.0%</td><td>33.3%</td></tr>
 </table>
 
 ### Verification Efficiency
@@ -279,11 +279,11 @@ Previous baseline: <code>gemma4:31b-cloud</code> scored 98.1% intent, 92.5% haza
   </tr>
   <tr>
     <td>Avg retries per message</td>
-    <td><b>0.04</b></td>
+    <td><b>0.00</b></td>
   </tr>
   <tr>
     <td>Messages with retries</td>
-    <td>2 / 53</td>
+    <td>0 / 53</td>
   </tr>
   <tr>
     <td>Retries exhausted (max 3)</td>

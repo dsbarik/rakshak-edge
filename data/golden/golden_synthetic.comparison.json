@@ -1,36 +1,40 @@
 {
-  "pipeline_model": "claude-haiku-5-5",
+  "pipeline_models": {
+    "parse_node": "claude-haiku-5-5",
+    "verify_node": "claude-haiku-5-5"
+  },
   "golden_model": "claude-opus-5-5",
   "total": 53,
+  "errors": 0,
   "exact_match": {
-    "intent": 52,
-    "intent_pct": 98.1,
-    "hazard": 46,
-    "hazard_pct": 86.8,
-    "resource": 30,
-    "resource_pct": 56.6
-  },
-  "subset_match": {
-    "intent": 52,
-    "intent_pct": 98.1,
+    "intent": 51,
+    "intent_pct": 96.2,
     "hazard": 51,
     "hazard_pct": 96.2,
-    "resource": 50,
-    "resource_pct": 94.3
+    "resource": 32,
+    "resource_pct": 60.4
+  },
+  "subset_match": {
+    "intent": 51,
+    "intent_pct": 96.2,
+    "hazard": 53,
+    "hazard_pct": 100.0,
+    "resource": 49,
+    "resource_pct": 92.5
   },
   "hazard_category": {
     "COLD": {
       "tp": 4,
       "fp": 0,
-      "fn": 1,
+      "fn": 0,
       "precision": 100.0,
-      "recall": 80.0
+      "recall": 100.0
     },
     "COMMUNICATION_FAILURE": {
       "tp": 3,
-      "fp": 1,
+      "fp": 0,
       "fn": 0,
-      "precision": 75.0,
+      "precision": 100.0,
       "recall": 100.0
     },
     "EARTHQUAKE": {
@@ -64,9 +68,9 @@
     "POWER_OUTAGE": {
       "tp": 5,
       "fp": 0,
-      "fn": 1,
+      "fn": 0,
       "precision": 100.0,
-      "recall": 83.3
+      "recall": 100.0
     },
     "SECURITY_THREAT": {
       "tp": 6,
@@ -76,11 +80,11 @@
       "recall": 100.0
     },
     "STORM": {
-      "tp": 5,
-      "fp": 1,
-      "fn": 4,
-      "precision": 83.3,
-      "recall": 55.6
+      "tp": 6,
+      "fp": 0,
+      "fn": 2,
+      "precision": 100.0,
+      "recall": 75.0
     },
     "STRUCTURAL_DAMAGE": {
       "tp": 12,
@@ -127,43 +131,43 @@
       "recall": 82.6
     },
     "SEARCH_AND_RESCUE": {
-      "tp": 17,
+      "tp": 16,
       "fp": 2,
       "fn": 5,
-      "precision": 89.5,
-      "recall": 77.3
+      "precision": 88.9,
+      "recall": 76.2
     },
     "SECURITY_PERSONNEL": {
-      "tp": 7,
+      "tp": 6,
       "fp": 0,
-      "fn": 0,
+      "fn": 1,
       "precision": 100.0,
-      "recall": 100.0
+      "recall": 85.7
     },
     "SHELTER": {
-      "tp": 4,
+      "tp": 5,
       "fp": 0,
-      "fn": 3,
+      "fn": 2,
       "precision": 100.0,
-      "recall": 57.1
+      "recall": 71.4
     },
     "TRANSPORT": {
       "tp": 10,
-      "fp": 1,
-      "fn": 9,
-      "precision": 90.9,
-      "recall": 52.6
+      "fp": 2,
+      "fn": 7,
+      "precision": 83.3,
+      "recall": 58.8
     },
     "WATER": {
       "tp": 1,
       "fp": 0,
-      "fn": 1,
+      "fn": 2,
       "precision": 100.0,
-      "recall": 50.0
+      "recall": 33.3
     }
   },
-  "avg_retries": 0.04,
-  "messages_with_retries": 2,
+  "avg_retries": 0.0,
+  "messages_with_retries": 0,
   "retries_exhausted": 0,
   "intent_disagreements": [
     {
@@ -171,33 +175,15 @@
       "pipeline": "REQUEST",
       "ref": "OTHER",
       "retries": 0
-    }
-  ],
-  "hazard_disagreements": [
-    {
-      "text": "Kohra itna ghana hai ki kuch dikhta nahi. Do log sadak par gir gaye aur mar gaye",
-      "pipeline": [
-        "STORM"
-      ],
-      "ref": [
-        "COLD"
-      ],
-      "subset": false,
-      "retries": 0
     },
     {
-      "text": "Pahad se patthar gir rahe hain raste par. Rasta band hai. Teen gaon ka connectio",
-      "pipeline": [
-        "COMMUNICATION_FAILURE",
-        "STRUCTURAL_DAMAGE"
-      ],
-      "ref": [
-        "STRUCTURAL_DAMAGE"
-      ],
-      "subset": false,
-      "retries": 1
+      "text": "I am a doctor with 5 years emergency experience. I have set up a small clinic in",
+      "pipeline": "REQUEST",
+      "ref": "OFFER",
+      "retries": 0
     }
   ],
+  "hazard_disagreements": [],
   "resource_disagreements": [
     {
       "text": "Andar mat aana! Gas bhari hui hai. Koi light mat karna. Police ko bulao aur logo",
@@ -209,7 +195,17 @@
         "SECURITY_PERSONNEL",
         "TRANSPORT"
       ],
-      "subset": false,
+      "retries": 0
+    },
+    {
+      "text": "Lift band hai teen din se. Building 12 floor hai. Mera grandfather 10th floor pa",
+      "pipeline": [
+        "MEDICAL_HELP",
+        "TRANSPORT"
+      ],
+      "ref": [
+        "MEDICAL_HELP"
+      ],
       "retries": 0
     },
     {
@@ -218,23 +214,20 @@
         "TRANSPORT"
       ],
       "ref": [],
-      "subset": false,
       "retries": 0
     },
     {
       "text": "Naxalite area mein phase hain. Road par blast hua hai. Koi aage nahi badh sakta.",
       "pipeline": [
         "FOOD",
-        "SEARCH_AND_RESCUE",
-        "SECURITY_PERSONNEL"
+        "SEARCH_AND_RESCUE"
       ],
       "ref": [
         "FOOD",
         "SECURITY_PERSONNEL",
         "TRANSPORT"
       ],
-      "subset": false,
-      "retries": 1
+      "retries": 0
     }
   ]
 }
