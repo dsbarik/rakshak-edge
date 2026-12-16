@@ -14,8 +14,7 @@ from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
 
-OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data" / "golden"
-
+from rakshak_edge.config import GOLDEN_DIR
 
 # ── Pure data types ──────────────────────────────────────────────────
 
@@ -363,18 +362,18 @@ def _offer_samples() -> list[Sample]:
 
 # ── Registry: all category builders ──────────────────────────────────
 
-CATEGORIES: list[tuple[str, list[Sample]]] = [
-    ("FLOODS", _flood_samples()),
-    ("STORM", _storm_samples()),
-    ("FIRE", _fire_samples()),
-    ("COLD", _cold_samples()),
-    ("EARTHQUAKE", _earthquake_samples()),
-    ("GAS_LEAK", _gas_leak_samples()),
-    ("POWER_OUTAGE", _power_outage_samples()),
-    ("STRUCTURAL_DAMAGE", _structural_damage_samples()),
-    ("SECURITY_THREAT", _security_threat_samples()),
-    ("COMMUNICATION_FAILURE", _communication_failure_samples()),
-    ("OFFER", _offer_samples()),
+CATEGORIES: list[list[Sample]] = [
+    _flood_samples(),
+    _storm_samples(),
+    _fire_samples(),
+    _cold_samples(),
+    _earthquake_samples(),
+    _gas_leak_samples(),
+    _power_outage_samples(),
+    _structural_damage_samples(),
+    _security_threat_samples(),
+    _communication_failure_samples(),
+    _offer_samples(),
 ]
 
 
@@ -384,7 +383,7 @@ CATEGORIES: list[tuple[str, list[Sample]]] = [
 def build_samples() -> list[Sample]:
     """Compose all category samples into a single flat list."""
     samples: list[Sample] = []
-    for _, category_samples in CATEGORIES:
+    for category_samples in CATEGORIES:
         samples.extend(category_samples)
     return samples
 
@@ -450,20 +449,13 @@ def save_json(data: dict, path: Path) -> Path:
     return path
 
 
-def print_coverage(samples: list[Sample]):
-    """Print coverage report to stdout."""
-    print(coverage_report(samples))
-
-
 # ── Entry point ─────────────────────────────────────────────────────
 
 
 def main():
     samples = build_samples()
-    data = to_dataset_json(samples)
-    n = len(samples)
-    save_json(data, OUTPUT_DIR / f"synthetic_messages_{n}.json")
-    print_coverage(samples)
+    save_json(to_dataset_json(samples), GOLDEN_DIR / "synthetic_messages.json")
+    print(coverage_report(samples))
 
 
 if __name__ == "__main__":

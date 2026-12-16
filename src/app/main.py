@@ -1,5 +1,7 @@
 import logging
+from importlib import metadata
 from pathlib import Path
+from typing import get_args
 
 from fastapi import FastAPI, Form, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,8 +14,8 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 from rakshak_edge import triage
-from rakshak_edge.config import settings
-from rakshak_edge.schema import TriageOutput
+from rakshak_edge.config import NODE_MODELS
+from rakshak_edge.schema import HazardType, ResourceType, TriageOutput
 from rakshak_edge.utils.logger import setup_logger
 
 setup_logger()
@@ -21,10 +23,12 @@ logger = logging.getLogger(__name__)
 
 limiter = Limiter(key_func=get_remote_address)
 
+APP_VERSION = metadata.version("rakshak-edge")
+
 app = FastAPI(
     title="Rakshak Edge",
     description="Agentic disaster message triage: parse, verify, and prioritize emergency SMS from the field.",
-    version="0.1.0",
+    version=APP_VERSION,
 )
 
 app.add_middleware(
@@ -61,6 +65,11 @@ TEMPLATES = HERE / "templates"
 
 app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
 templates = Jinja2Templates(directory=str(TEMPLATES))
+templates.env.globals.update(
+    app_version=APP_VERSION,
+    hazard_types=get_args(HazardType),
+    resource_types=get_args(ResourceType),
+)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -95,7 +104,7 @@ async def root_triage(request: Request, message: str = Form(...)):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model": settings["llm"]["model"]}
+    return {"status": "ok", "models": NODE_MODELS}
 
 
 @app.post(

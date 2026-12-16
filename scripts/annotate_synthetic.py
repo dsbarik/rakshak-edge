@@ -1,9 +1,9 @@
 """
 Annotate synthetic disaster SMS messages using a cloud LLM.
 
-Loads synthetic_messages_*.json, sends each through the cloud annotation
-pipeline (same prompt as the triage pipeline), and saves the result as a
-golden dataset for comparison.
+Loads data/golden/synthetic_messages.json, sends each message through the
+pipeline's own parse chain (same prompt and schema) on a stronger model, and
+saves the result as data/golden/golden_synthetic.json for comparison.
 
 Processes samples concurrently via asyncio.Semaphore for speed.
 
@@ -17,42 +17,20 @@ import logging
 import time
 from pathlib import Path
 
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_anthropic import ChatAnthropic
 
-from rakshak_edge.prompts import TRIAGE_SYSTEM_PROMPT
+from rakshak_edge.config import GOLDEN_DIR
+from rakshak_edge.prompts import build_parse_chain
 from rakshak_edge.schema import ParsedMessage
 from rakshak_edge.utils.logger import setup_logger
 
 setup_logger()
 logger = logging.getLogger(__name__)
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-GOLDEN_DIR = ROOT_DIR / "data" / "golden"
-
 DEFAULT_CONCURRENCY = 4
-
-# ── Prompt template (same system prompt as the triage pipeline) ─────
-
-ANNOTATION_CHAIN = ChatPromptTemplate.from_messages(
-    [
-        ("system", TRIAGE_SYSTEM_PROMPT),
-        ("user", "Message: {message}"),
-    ]
-)
 
 
 # ── File services ────────────────────────────────────────────────────
-
-
-def find_latest_synthetic(directory: Path = GOLDEN_DIR) -> Path:
-    """Find the latest synthetic_messages_*.json in the golden dir."""
-    candidates = sorted(directory.glob("synthetic_messages_*.json"))
-    if not candidates:
-        raise FileNotFoundError(
-            "No synthetic_messages_*.json found in golden/. Run generate_synthetic.py first."
-        )
-    return candidates[-1]
 
 
 def load_samples(path: Path) -> list[dict]:
@@ -65,15 +43,10 @@ def load_samples(path: Path) -> list[dict]:
 # ── Annotation functions ─────────────────────────────────────────────
 
 
-async def annotate_one(
-    llm: ChatAnthropic, message: str, sem: asyncio.Semaphore
-) -> dict:
+async def annotate_one(chain, message: str, sem: asyncio.Semaphore) -> dict:
     """Annotate a single message. Returns the structured annotation dict."""
     async with sem:
-        chain = ANNOTATION_CHAIN | llm.with_structured_output(
-            ParsedMessage, method="json_schema"
-        )
-        response: ParsedMessage = await chain.ainvoke({"message": message})
+        response: ParsedMessage = await chain.ainvoke({"input_text": message})
     return response.model_dump(mode="json", by_alias=True)
 
 
@@ -83,6 +56,7 @@ async def annotate_batch(
     concurrency: int = DEFAULT_CONCURRENCY,
 ) -> tuple[list[dict], list[dict]]:
     """Annotate a batch of messages concurrently. Returns (results, errors)."""
+    chain = build_parse_chain(llm)
     sem = asyncio.Semaphore(concurrency)
     gathered: list[tuple[int, dict | None]] = [None] * len(samples)
     errors: list[dict] = []
@@ -93,7 +67,7 @@ async def annotate_batch(
         hints = sample.get("reference_hints", {})
         try:
             logger.info("[%d/%d] %s", idx, len(samples), text[:80])
-            annotation = await annotate_one(llm, text, sem)
+            annotation = await annotate_one(chain, text, sem)
             gathered[idx - 1] = (
                 idx,
                 {
@@ -142,7 +116,7 @@ def to_golden_json(
 def save_golden(data: dict, directory: Path = GOLDEN_DIR) -> Path:
     """Write golden dataset JSON to disk. Returns the path."""
     directory.mkdir(parents=True, exist_ok=True)
-    path = directory / f"golden_synthetic_{data['count']}.json"
+    path = directory / "golden_synthetic.json"
     with open(path, "w") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     logger.info("Saved %d annotated samples to %s", data["count"], path)
@@ -189,8 +163,7 @@ async def main():
     args = parser.parse_args()
 
     llm = create_llm(args.model)
-    synthetic_path = find_latest_synthetic()
-    samples = load_samples(synthetic_path)
+    samples = load_samples(GOLDEN_DIR / "synthetic_messages.json")
 
     if args.limit:
         samples = samples[: args.limit]

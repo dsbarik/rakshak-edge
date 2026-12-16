@@ -1,4 +1,7 @@
+from langchain_anthropic import ChatAnthropic
 from langchain_core.prompts import ChatPromptTemplate
+
+from rakshak_edge.schema import ParsedMessage
 
 TRIAGE_SYSTEM_PROMPT = """You are an expert disaster response triage AI. Extract structured data from emergency messages.
 
@@ -78,7 +81,7 @@ Rules:
 - Respond with NOTHING except the JSON object"""
 
 
-VERIFY_SYSTEM_PROMPT = """You are a quality assurance checker for disaster triage output. Be CONSERVATIVE — only flag clear, unambiguous errors. If unsure, say NONE.
+VERIFY_SYSTEM_PROMPT = """You are a quality assurance checker for disaster triage output. Be CONSERVATIVE — only flag clear, unambiguous errors. If unsure, flag nothing.
 
 Valid intent values are ONLY: REQUEST, OFFER, OTHER.
 
@@ -91,10 +94,10 @@ Valid intent values are ONLY: REQUEST, OFFER, OTHER.
 6. **Hazard/resource confusion** — hunger, thirst, injury, or dying classified as a hazard. These are consequences, not external disaster causes.
 
 ## Output
-- List each issue, one per line. Be brief.
-- If correct, respond with exactly: NONE"""
+- Put each issue in `errors`, one brief sentence per issue.
+- If the extraction is correct, return an empty `errors` list."""
 
-final_prompt = ChatPromptTemplate(
+parse_prompt = ChatPromptTemplate(
     [
         ("system", TRIAGE_SYSTEM_PROMPT),
         ("user", "Message: {input_text}"),
@@ -107,3 +110,10 @@ verify_prompt = ChatPromptTemplate(
         ("user", "Original message: {message}\n\nExtracted data:\n{extracted}"),
     ]
 )
+
+
+def build_parse_chain(llm: ChatAnthropic):
+    """Message to ParsedMessage. Shared by the pipeline and golden annotation."""
+    return parse_prompt | llm.with_structured_output(
+        ParsedMessage, method="json_schema"
+    )

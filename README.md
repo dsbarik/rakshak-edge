@@ -445,14 +445,11 @@ uv run python scripts/compare_golden.py
 
 ```yaml
 # configs/base.yaml
-llm:
-  model: "claude-haiku-5-5" # swap models here
-
 nodes:
   max_retries: 3 # verify -> retry loop cap
 
   parse_node:
-    model: "claude-haiku-5-5"
+    model: "claude-haiku-5-5" # swap models per node here
 
   verify_node:
     model: "claude-haiku-5-5"
@@ -472,7 +469,7 @@ rakshak-edge/
 │   ├── __init__.py
 │   ├── main.py               # /triage and /health endpoints
 │   ├── static/
-│   │   └── css/styles.css
+│   │   └── js/app.js
 │   └── templates/
 │       └── index.html
 ├── src/rakshak_edge/         # Core pipeline

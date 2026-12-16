@@ -1,9 +1,7 @@
+{% from "partials/theme.html" import PRIORITY_STYLE, SEVERITY_STYLE %}
+
 {% macro severity_badge(severity) %}
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-semibold rounded-sm
-  {% if severity >= 4 %}bg-rakshak-critical-bg/40 text-rakshak-critical border border-rakshak-critical/30
-  {% elif severity == 3 %}bg-rakshak-high-bg/40 text-rakshak-high border border-rakshak-high/30
-  {% elif severity == 2 %}bg-rakshak-high-bg/20 text-rakshak-high/70 border border-rakshak-high/20
-  {% else %}bg-rakshak-surface text-rakshak-muted border border-rakshak-border{% endif %}">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-semibold rounded-sm {{ SEVERITY_STYLE[severity].badge }}">
   {{ severity }}/4
 </span>
 {% endmacro %}
@@ -31,24 +29,9 @@
       </span>
 
       <div class="flex items-center gap-3">
-        {% if result.confidence is defined %}
-        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-rakshak-text-dim bg-rakshak-bg rounded-sm border border-rakshak-border">
-          <span>Confidence</span>
-          <span class="text-rakshak-accent font-semibold">{{ "%.0f"|format(result.confidence * 100) }}%</span>
-        </div>
-        {% endif %}
-
-        <span class="triage-tag inline-flex items-center gap-2 py-1.5 text-xs font-bold font-mono tracking-wider uppercase
-          {% if result.priority_level == 'CRITICAL' %}bg-rakshak-critical-bg/60 text-rakshak-critical border border-rakshak-critical/50
-          {% elif result.priority_level == 'HIGH' %}bg-rakshak-high-bg/60 text-rakshak-high border border-rakshak-high/50
-          {% else %}bg-rakshak-normal-bg/60 text-rakshak-normal border border-rakshak-normal/50{% endif %}">
-          {% if result.priority_level == 'CRITICAL' %}
-            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
-          {% elif result.priority_level == 'HIGH' %}
-            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd"/></svg>
-          {% else %}
-            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
-          {% endif %}
+        {% set priority = PRIORITY_STYLE[result.priority_level] %}
+        <span class="triage-tag inline-flex items-center gap-2 py-1.5 text-xs font-bold font-mono tracking-wider uppercase {{ priority.tag }}">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="{{ priority.icon }}" clip-rule="evenodd"/></svg>
           {{ result.priority_level }}
         </span>
       </div>

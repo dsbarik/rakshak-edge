@@ -1,3 +1,5 @@
+{% from "partials/theme.html" import PRIORITY_STYLE, SEVERITY_STYLE %}
+
 <aside class="hidden lg:block w-80 flex-shrink-0 bg-rakshak-bg-elevated border-r border-rakshak-border h-screen sticky top-0 p-5 overflow-y-auto scrollbar-thin" aria-label="About Rakshak Edge">
   <nav class="space-y-4">
     <section>
@@ -26,45 +28,36 @@
     <section>
       <h2 class="field-label text-rakshak-muted mb-2">Priority Levels</h2>
       <dl class="space-y-1.5 text-xs">
+        {% for level, rule in [
+          ("CRITICAL", "hazard or resource at severity 3+."),
+          ("HIGH", "REQUEST with hazards or resources."),
+          ("LOW", "OFFER, or nothing urgent found."),
+        ] %}
         <div class="flex items-start gap-2">
-          <span class="w-2 h-2 mt-1 rounded-full bg-rakshak-critical flex-shrink-0" aria-hidden="true"></span>
+          <span class="w-2 h-2 mt-1 rounded-full {{ PRIORITY_STYLE[level].dot }} flex-shrink-0" aria-hidden="true"></span>
           <div class="flex-1">
-            <dt class="font-mono font-semibold text-rakshak-critical inline">CRITICAL</dt>
-            <dd class="text-rakshak-text-dim inline"> - hazard or resource at severity 3+.</dd>
+            <dt class="font-mono font-semibold {{ PRIORITY_STYLE[level].text }} inline">{{ level }}</dt>
+            <dd class="text-rakshak-text-dim inline"> - {{ rule }}</dd>
           </div>
         </div>
-        <div class="flex items-start gap-2">
-          <span class="w-2 h-2 mt-1 rounded-full bg-rakshak-high flex-shrink-0" aria-hidden="true"></span>
-          <div class="flex-1">
-            <dt class="font-mono font-semibold text-rakshak-high inline">HIGH</dt>
-            <dd class="text-rakshak-text-dim inline"> - REQUEST with hazards or resources.</dd>
-          </div>
-        </div>
-        <div class="flex items-start gap-2">
-          <span class="w-2 h-2 mt-1 rounded-full bg-rakshak-normal flex-shrink-0" aria-hidden="true"></span>
-          <div class="flex-1">
-            <dt class="font-mono font-semibold text-rakshak-normal inline">LOW</dt>
-            <dd class="text-rakshak-text-dim inline"> - OFFER, or nothing urgent found.</dd>
-          </div>
-        </div>
+        {% endfor %}
       </dl>
     </section>
 
     <section>
       <h2 class="field-label text-rakshak-muted mb-2">Severity Scale</h2>
       <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-mono">
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-rakshak-surface border border-rakshak-border" aria-hidden="true"></span><span class="text-rakshak-text-dim">1 mild</span></span>
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-rakshak-high/70" aria-hidden="true"></span><span class="text-rakshak-text-dim">2 moderate</span></span>
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-rakshak-high" aria-hidden="true"></span><span class="text-rakshak-text-dim">3 severe</span></span>
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-rakshak-critical" aria-hidden="true"></span><span class="text-rakshak-text-dim">4 extreme</span></span>
+        {% for level, severity in SEVERITY_STYLE.items() %}
+        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full {{ severity.dot }}" aria-hidden="true"></span><span class="text-rakshak-text-dim">{{ level }} {{ severity.label }}</span></span>
+        {% endfor %}
       </div>
     </section>
 
     <section>
       <h2 class="field-label text-rakshak-muted mb-2">Hazard Types</h2>
       <div class="flex flex-wrap gap-1.5">
-        {% for tag in ["floods", "storm", "earthquake", "fire", "cold", "gas leak", "structural damage", "power outage", "security threat", "communication failure"] %}
-        <span class="px-1.5 py-0.5 text-[10px] font-mono bg-rakshak-critical-bg/30 text-rakshak-critical border border-rakshak-critical/20 rounded-sm">{{ tag }}</span>
+        {% for tag in hazard_types %}
+        <span class="px-1.5 py-0.5 text-[10px] font-mono bg-rakshak-critical-bg/30 text-rakshak-critical border border-rakshak-critical/20 rounded-sm">{{ tag | replace("_", " ") | lower }}</span>
         {% endfor %}
       </div>
     </section>
@@ -72,8 +65,8 @@
     <section>
       <h2 class="field-label text-rakshak-muted mb-2">Resource Types</h2>
       <div class="flex flex-wrap gap-1.5">
-        {% for tag in ["water", "food", "shelter", "medical help", "clothing", "transport", "electricity", "security personnel", "search and rescue", "heating"] %}
-        <span class="px-1.5 py-0.5 text-[10px] font-mono bg-rakshak-accent/15 text-rakshak-accent border border-rakshak-accent/20 rounded-sm">{{ tag }}</span>
+        {% for tag in resource_types %}
+        <span class="px-1.5 py-0.5 text-[10px] font-mono bg-rakshak-accent/15 text-rakshak-accent border border-rakshak-accent/20 rounded-sm">{{ tag | replace("_", " ") | lower }}</span>
         {% endfor %}
       </div>
     </section>

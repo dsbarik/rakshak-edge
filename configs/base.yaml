@@ -1,6 +1,3 @@
-llm:
-  model: "claude-haiku-5-5"
-
 nodes:
   max_retries: 3
 
